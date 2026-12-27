@@ -7,7 +7,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04  # ubuntu-latest(26.04) 的 setup-python 没有 3.9
     strategy:
       fail-fast: false
       matrix:
