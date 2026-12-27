@@ -1,4 +1,4 @@
-# wenshushu-uploader
+# wenshushu-transfer
 
 文叔叔（[wenshushu.cn](https://www.wenshushu.cn)）匿名上传/下载的纯 Python SDK、命令行工具和 AI Skill。
 
@@ -25,8 +25,8 @@
 ## 安装
 
 ```bash
-git clone https://github.com/bobotechnology/wenshushu-uploader.git
-cd wenshushu-uploader
+git clone https://github.com/bobotechnology/wenshushu-transfer.git
+cd wenshushu-transfer
 pip install -r requirements.txt     # curl_cffi + pycryptodome
 ```
 
@@ -92,7 +92,7 @@ with WssClient() as c:                     # 复用会话可以传多个文件�
 
 ## 作为 AI Skill 使用
 
-仓库根目录就是一个 skill 目录，包含 `SKILL.md` 和可执行入口，符合 [agentskills.io](https://agentskills.io/specification) 规范。注意目录名需要和 frontmatter 里的 `name` 一致，clone 后请命名为 `wenshushu-upload`。
+仓库根目录就是一个 skill 目录，包含 `SKILL.md` 和可执行入口，符合 [agentskills.io](https://agentskills.io/specification) 规范。注意目录名需要和 frontmatter 里的 `name` 一致，clone 后请命名为 `wenshushu-transfer`。
 
 校验：
 
@@ -101,7 +101,7 @@ npx -y skills-ref@0.1.5 validate .
 # 或 pip install skills-ref==0.1.1 && agentskills validate .
 ```
 
-把目录放到 agent 的 skills 目录（例如 `.agents/skills/wenshushu-upload/`），agent 会按 `SKILL.md` 的说明调用：
+把目录放到 agent 的 skills 目录（例如 `.agents/skills/wenshushu-transfer/`），agent 会按 `SKILL.md` 的说明调用：
 
 ```bash
 ./wss-upload <file> --json

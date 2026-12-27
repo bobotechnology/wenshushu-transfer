@@ -1,5 +1,5 @@
 ---
-name: wenshushu-upload
+name: wenshushu-transfer
 description: 文叔叔(wenshushu.cn)匿名上传/下载：上传本地文件返回中国内地免登录直链（24小时有效）；下载解析分享链接（/t/token、/f/tid、c.wss.ink 短链、5 位取件码）取回原文件。当需要把文件以可分享 URL 交付给中国大陆用户、或需要从文叔叔分享链接下载文件时使用。纯 Python，无浏览器依赖。
 license: MIT
 compatibility: Requires Python 3.9+; pure Python, no browser required; network access to wenshushu.cn and down.wss.show / archive.wenshushu.cn.

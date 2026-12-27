@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "wenshushu-uploader"
+name = "wenshushu-transfer"
 version = "1.1.0"
 description = "文叔叔(wenshushu.cn)匿名上传/下载 SDK、CLI 和 AI Skill"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "wenshushu-uploader contributors" }]
+authors = [{ name = "wenshushu-transfer contributors" }]
 keywords = ["wenshushu", "upload", "file-sharing", "china", "ai-skill", "reverse-engineering"]
 classifiers = [
     "Development Status :: 4 - Beta",

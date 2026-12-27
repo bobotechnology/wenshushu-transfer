@@ -18,8 +18,8 @@
 - `/ap/*` 返回 HTTP 429 时抛 `WssNetworkError`（退出码 3）并提示退避
 
 ### Changed
-- 按 agentskills.io 规范整理：frontmatter 补齐 `license`、`compatibility`、`metadata.version`，仓库目录名改为 `wenshushu-upload`，`docs/RE.md` 移到 `references/RE.md`，新增 `evals/evals.json`，CI 增加规范校验
-- 新增 `scripts/package_skill.py`，打包 `.skill` zip（归档根为 `wenshushu-upload/`，排除 `__pycache__`、`*.pyc`、`.DS_Store`、`evals/`、`vendor/`、`.github` 等）
+- 按 agentskills.io 规范整理：frontmatter 补齐 `license`、`compatibility`、`metadata.version`，仓库目录名改为 `wenshushu-transfer`，`docs/RE.md` 移到 `references/RE.md`，新增 `evals/evals.json`，CI 增加规范校验
+- 新增 `scripts/package_skill.py`，打包 `.skill` zip（归档根为 `wenshushu-transfer/`，排除 `__pycache__`、`*.pyc`、`.DS_Store`、`evals/`、`vendor/`、`.github` 等）
 - `wss/sign.py` 改为惰性导入 `Crypto.Cipher.DES`，没有 pycryptodome 时纯协议测试仍可运行
 - `upload_file()` 改用 `login_if_needed()`，复用匿名 token，不再每个文件都重新登录
 

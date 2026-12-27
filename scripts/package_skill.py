@@ -122,7 +122,7 @@ def package_skill(skill_dir: Path, out_dir: Path, include_vendor: bool = False) 
 
 def main(argv=None) -> int:
     here = Path(__file__).resolve().parent.parent
-    ap = argparse.ArgumentParser(description="Package wenshushu-upload skill into .skill")
+    ap = argparse.ArgumentParser(description="Package wenshushu-transfer skill into .skill")
     ap.add_argument("--out", default=str(here / "dist"), help="output directory (default: ./dist)")
     ap.add_argument("--include-vendor", action="store_true",
                     help="include vendor/ local deps (platform-specific)")

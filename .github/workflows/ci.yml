@@ -36,10 +36,10 @@ jobs:
       # 规范要求目录名和 frontmatter.name 一致，所以复制到同名目录再校验。
       - name: Validate SKILL.md against agentskills.io spec
         run: |
-          rm -rf /tmp/skill-check && mkdir -p /tmp/skill-check/wenshushu-upload
-          cp SKILL.md /tmp/skill-check/wenshushu-upload/
+          rm -rf /tmp/skill-check && mkdir -p /tmp/skill-check/wenshushu-transfer
+          cp SKILL.md /tmp/skill-check/wenshushu-transfer/
           if command -v skills-ref >/dev/null 2>&1; then
-            skills-ref validate /tmp/skill-check/wenshushu-upload
+            skills-ref validate /tmp/skill-check/wenshushu-transfer
           else
-            agentskills validate /tmp/skill-check/wenshushu-upload
+            agentskills validate /tmp/skill-check/wenshushu-transfer
           fi
