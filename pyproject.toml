@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wenshushu-uploader"
+version = "1.1.0"
+description = "文叔叔(wenshushu.cn)匿名上传/下载 SDK、CLI 和 AI Skill"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "wenshushu-uploader contributors" }]
+keywords = ["wenshushu", "upload", "file-sharing", "china", "ai-skill", "reverse-engineering"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: System :: Archiving",
+]
+dependencies = [
+    # curl_cffi 0.14 起要求 Python >=3.10，3.9 用 0.13.x。
+    "curl_cffi>=0.17,<1.0; python_version >= '3.10'",
+    "curl_cffi>=0.13,<0.14; python_version < '3.10'",
+    "pycryptodome>=3.20",
+]
+
+[project.scripts]
+wss-upload = "wss.cli:main"
+wss-download = "wss.cli:download_main"
+
+[tool.setuptools]
+packages = ["wss"]

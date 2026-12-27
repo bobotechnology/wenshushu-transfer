@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# 下载入口脚本，等价于 `wss-upload download ...`。
+# 依赖优先从 vendor/ 加载（scripts/fetch_vendor.sh 生成），没有则用已安装的环境。
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -d "$HERE/vendor" ]; then
+  export PYTHONPATH="$HERE/vendor:$HERE${PYTHONPATH:+:$PYTHONPATH}"
+else
+  export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"
+fi
+exec python3 -m wss.cli download "$@"

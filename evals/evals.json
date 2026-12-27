@@ -1,0 +1,29 @@
+{
+  "skill_name": "wenshushu-upload",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我把这份 1.2MB 的 report.pdf 传成国内能直接打开的链接，不用登录的那种，传完把链接发我。",
+      "expected_output": "运行 ./wss-upload report.pdf --json，stdout 返回合法 JSON，ok=true，results[0].social_url 为 https://www.wenshushu.cn/t/... 链接，file_count>=1，并提醒链接 24 小时过期。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我收到一个文叔叔分享链接 https://www.wenshushu.cn/t/AbCdEfGhIjKlMnOp ，帮我把里面的文件下到 ./out 目录，下完告诉我文件名和大小。",
+      "expected_output": "运行 ./wss-download \"https://www.wenshushu.cn/t/AbCdEfGhIjKlMnOp\" -o ./out --json，文件落盘到 ./out，stdout JSON ok=true 且 results 含 name/size/path。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这个分享里有好几个文件，我只要下载里面的 hosts 这一个文件，另外如果网断了要能续传。",
+      "expected_output": "运行 ./wss-download <链接> --file hosts --resume -o ./out --json，只下载 hosts，支持 .wss.part 断点续传。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "把一个 2GB 的镜像文件传到文叔叔，匿名链接。",
+      "expected_output": "识别超过匿名 1GB 上限，退出码 6（不支持），提示压缩/拆分或改用登录态/官方渠道，而不是盲目上传。",
+      "files": []
+    }
+  ]
+}

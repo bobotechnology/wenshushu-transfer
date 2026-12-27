@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (editable, validates packaging)
+        run: pip install -e .
+      - name: Offline unit tests
+        run: python -m unittest discover -s tests -v
+
+  skill-spec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # skills-ref 0.1.1 需要 Python >=3.11。PyPI 包构建出来的命令名是 agentskills，
+      # 和源码里的 skills-ref 不一样，两个都试一下。
+      - name: Install skills-ref
+        run: pip install "skills-ref==0.1.1"
+      # 规范要求目录名和 frontmatter.name 一致，所以复制到同名目录再校验。
+      - name: Validate SKILL.md against agentskills.io spec
+        run: |
+          rm -rf /tmp/skill-check && mkdir -p /tmp/skill-check/wenshushu-upload
+          cp SKILL.md /tmp/skill-check/wenshushu-upload/
+          if command -v skills-ref >/dev/null 2>&1; then
+            skills-ref validate /tmp/skill-check/wenshushu-upload
+          else
+            agentskills validate /tmp/skill-check/wenshushu-upload
+          fi
